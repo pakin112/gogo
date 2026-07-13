@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="sonic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPEED HUB | สนามรวมพลังความเร็ว — Sonic × Shadow</title>
+<meta name="description" content="ศูนย์รวมคอลเลกชันเกมความเร็วสูง สลับธีมระหว่างพลังสีฟ้าและพลังเคออสสีแดง พร้อมเพลงประจำตัวต้นฉบับ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{
+  --bg:#060a14; --bg2:#0a1120; --panel:rgba(14,20,38,.6);
+  --accent:#19c9ff; --accent2:#2a6dff; --gold:#ffd23f;
+  --text:#e7edf7; --muted:#90a0c0; --ring:0,229,255;
+}
+html[data-theme="shadow"]{
+  --bg:#0a0506; --bg2:#120709; --panel:rgba(28,10,12,.6);
+  --accent:#ff2d4d; --accent2:#8c0f1f; --gold:#c9a23f;
+  --text:#f5e9ea; --muted:#b08a8e; --ring:255,45,77;
+}
+*{box-sizing:border-box;}
+body{
+  font-family:'Kanit',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background 0.7s ease, color .7s ease;
+  overflow-x:hidden;
+}
+.display{font-family:'Orbitron',sans-serif;}
+html{scroll-behavior:smooth;}
+
+::-webkit-scrollbar{width:9px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:8px;}
+
+.bg-shift{
+  background: radial-gradient(circle at 20% 0%, rgba(var(--ring),.16), transparent 38%),
+              radial-gradient(circle at 85% 10%, rgba(var(--ring),.10), transparent 42%),
+              var(--bg);
+  transition:background 0.7s ease;
+}
+.glass{
+  background:var(--panel);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.07);
+  transition:background .7s ease, border-color .7s ease;
+}
+.neon{
+  color:#fff;
+  text-shadow:0 0 10px rgba(var(--ring),.85), 0 0 30px rgba(var(--ring),.45);
+}
+.gold{ color:var(--gold); text-shadow:0 0 10px rgba(var(--ring),.2); }
+.accent-text{ color:var(--accent); }
+
+.nav-link{position:relative; transition:color .3s;}
+.nav-link::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;
+  background:var(--accent); box-shadow:0 0 8px var(--accent); transition:width .35s ease;}
+.nav-link:hover::after{width:100%;}
+.nav-link:hover{color:var(--accent);}
+
+.btn-main{
+  background:linear-gradient(90deg,var(--accent2),var(--accent));
+  box-shadow:0 0 22px rgba(var(--ring),.4);
+  transition:transform .3s, box-shadow .3s, background .7s;
+}
+.btn-main:hover{transform:translateY(-3px) scale(1.03); box-shadow:0 0 36px rgba(var(--ring),.7);}
+
+.filter-btn{border:1px solid rgba(255,255,255,.12); transition:.3s;}
+.filter-btn.active{background:linear-gradient(90deg,var(--accent2),var(--accent)); color:#04060c; font-weight:700; border-color:transparent; box-shadow:0 0 18px rgba(var(--ring),.5);}
+.filter-btn:not(.active):hover{border-color:var(--accent); color:var(--accent);}
+
+.card{
+  border:1px solid rgba(255,255,255,.06);
+  transition:transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+}
+.card:hover{transform:translateY(-8px); border-color:var(--accent); box-shadow:0 0 26px rgba(var(--ring),.3);}
+.card-art{transition:transform .6s ease;}
+.card:hover .card-art{transform:scale(1.08);}
+
+.float{animation:floatY 6s ease-in-out infinite;}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+/* Character switcher */
+.char-toggle{position:fixed; right:18px; bottom:18px; z-index:60; display:flex; flex-direction:column; gap:10px;}
+.char-btn{
+  width:60px; height:60px; border-radius:50%; position:relative; cursor:pointer;
+  border:2px solid rgba(255,255,255,.15); overflow:hidden;
+  transition:transform .3s, border-color .3s, box-shadow .3s;
+  background:#0c1322;
+}
+.char-btn.is-active{border-color:#fff; box-shadow:0 0 22px rgba(var(--ring),.6); transform:scale(1.08);}
+.char-btn:hover{transform:scale(1.12);}
+.char-btn svg{width:100%; height:100%;}
+
+/* signature: speed-streak divider */
+.streak{height:2px; background:linear-gradient(90deg,transparent,var(--accent),var(--gold),transparent); opacity:.6;}
+
+.section-title{position:relative; display:inline-block;}
+.section-title::after{content:'';position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);
+  width:64px;height:3px;background:linear-gradient(90deg,var(--gold),var(--accent)); box-shadow:0 0 12px var(--accent);}
+
+#modal-overlay{backdrop-filter:blur(6px);}
+.modal-box{transition:transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .35s ease;}
+
+.badge{background:rgba(var(--ring),.1); border:1px solid rgba(var(--ring),.4); color:var(--accent);}
+
+.fade-in{animation:fadeIn .5s ease both;}
+@keyframes fadeIn{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)}}
+
+/* scroll reveal */
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* stat bars */
+.stat-row{display:grid; grid-template-columns:90px 1fr 40px; align-items:center; gap:14px;}
+.stat-track{height:10px; border-radius:6px; background:rgba(255,255,255,.08); overflow:hidden; position:relative;}
+.stat-fill{height:100%; border-radius:6px; background:linear-gradient(90deg,var(--accent2),var(--accent)); width:0%; transition:width 1.1s cubic-bezier(.2,.8,.2,1); box-shadow:0 0 10px rgba(var(--ring),.5);}
+
+/* now playing visualizer */
+.eq{display:flex; align-items:flex-end; gap:3px; height:16px;}
+.eq span{width:3px; background:var(--accent); border-radius:2px; height:4px;}
+.eq.playing span{animation:eqBounce 0.9s ease-in-out infinite;}
+.eq span:nth-child(1){animation-delay:0s;} .eq span:nth-child(2){animation-delay:.15s;}
+.eq span:nth-child(3){animation-delay:.3s;} .eq span:nth-child(4){animation-delay:.1s;}
+@keyframes eqBounce{0%,100%{height:4px;} 50%{height:16px;}}
+
+/* search */
+.search-wrap{position:relative;}
+.search-wrap input{
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12);
+  transition:border-color .3s, box-shadow .3s;
+}
+.search-wrap input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(var(--ring),.2); outline:none; }
+
+.sound-btn{
+  position:fixed; left:18px; bottom:18px; z-index:60;
+  width:52px; height:52px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(255,255,255,.15);
+}
+
+@media (max-width:640px){
+  .char-toggle{right:auto; left:50%; transform:translateX(-50%); bottom:14px; flex-direction:row;}
+  .sound-btn{left:14px; bottom:14px; width:44px; height:44px;}
+  .char-btn{width:50px; height:50px;}
+  #now-playing{position:fixed; left:14px; bottom:64px; padding:6px 10px;}
+  #now-playing-label{display:none;}
+}
+
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+.hero-rings::before, .hero-rings::after{
+  content:''; position:absolute; border-radius:50%; border:3px solid rgba(var(--ring),.25);
+}
+.hero-rings::before{width:120px; height:120px; top:18%; left:8%;}
+.hero-rings::after{width:70px; height:70px; bottom:14%; right:10%;}
+
+/* Hero character illustration */
+.hero-figure{position:relative; width:280px; max-width:38vw;}
+.hero-figure svg, .hero-figure img{width:100%; height:auto; display:block; filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));}
+.leg-a{transform-origin:50% 0%; animation:legSwing 0.5s ease-in-out infinite alternate;}
+.leg-b{transform-origin:50% 0%; animation:legSwing 0.5s ease-in-out infinite alternate-reverse;}
+@keyframes legSwing{from{transform:rotate(-18deg)} to{transform:rotate(18deg)}}
+.speed-line{animation:dash 0.6s linear infinite; stroke-dasharray:14 10;}
+@keyframes dash{to{stroke-dashoffset:-48;}}
+.hero-figure-wrap{display:flex; justify-content:center; margin-top:2.5rem;}
+@media (min-width:768px){
+  .hero-flex{display:flex; align-items:center; justify-content:space-between; gap:2rem; text-align:left;}
+  .hero-figure-wrap{margin-top:0;}
+}
+</style>
+</head>
+<body class="bg-shift">
+
+<!-- mute & theme name live region -->
+<div aria-live="polite" class="sr-only" id="live-region"></div>
+
+<!-- NAVBAR -->
+<header class="fixed top-0 left-0 w-full z-50">
+  <nav class="glass mx-auto mt-3 max-w-7xl rounded-2xl px-6 py-3 flex items-center justify-between shadow-2xl">
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-bolt-lightning gold text-xl" aria-hidden="true"></i>
+      <span class="display text-xl md:text-2xl font-extrabold tracking-wider neon">SPEED <span class="gold">HUB</span></span>
+    </div>
+    <ul class="hidden md:flex items-center gap-8 font-medium text-gray-300">
+      <li><a href="#hero" class="nav-link">หน้าแรก</a></li>
+      <li><a href="#games" class="nav-link">คลังเกม</a></li>
+      <li><a href="#filter" class="nav-link">หมวดหมู่</a></li>
+      <li><a href="#footer" class="nav-link">ติดต่อเรา</a></li>
+    </ul>
+    <a href="#games" class="btn-main hidden sm:inline-block text-white font-bold px-5 py-2 rounded-full text-sm">
+      <i class="fa-solid fa-bolt mr-1" aria-hidden="true"></i> เริ่มเล่นเลย
+    </a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden hero-rings">
+  <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full blur-3xl float" style="background:rgba(var(--ring),.18)"></div>
+  <div class="absolute -bottom-32 -right-20 w-96 h-96 rounded-full blur-3xl float" style="background:rgba(var(--ring),.1); animation-delay:1.5s;"></div>
+
+  <div class="relative z-10 max-w-6xl w-full px-6 hero-flex text-center">
+    <div class="max-w-2xl mx-auto md:mx-0">
+      <span id="hero-badge" class="badge inline-block px-4 py-1 rounded-full text-xs font-semibold mb-5 tracking-widest">
+        <i class="fa-solid fa-wind mr-1" aria-hidden="true"></i> เร็วยิ่งกว่าเสียง • พลังบลูบลัวร์
+      </span>
+      <h1 class="display text-5xl md:text-7xl font-black leading-tight mb-6">
+        <span id="hero-line1" class="neon">รวมพลังความเร็ว</span><br>
+        <span id="hero-line2" class="gold">โหมด: โซนิค</span>
+      </h1>
+      <p id="hero-sub" class="text-gray-300 text-lg md:text-xl mb-10 leading-relaxed">
+        ดำดิ่งสู่จักรวาลความเร็วสุดขีด เลือกฮีโร่ที่ใช่ — เปลี่ยนสีทั้งเว็บ เปลี่ยนเพลง เปลี่ยนพลังของคุณ
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+        <a href="#games" class="btn-main text-white font-bold px-8 py-4 rounded-full text-lg">
+          <i class="fa-solid fa-circle-play mr-2" aria-hidden="true"></i> สำรวจเกมทั้งหมด
+        </a>
+        <a href="#filter" class="glass text-gray-200 font-semibold px-8 py-4 rounded-full text-lg">
+          <i class="fa-solid fa-coins gold mr-2" aria-hidden="true"></i> ดูหมวดหมู่เกม
+        </a>
+      </div>
+    </div>
+    <div class="hero-figure-wrap">
+      <div id="hero-figure" class="hero-figure" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<div class="streak max-w-5xl mx-auto"></div>
+
+<!-- STATS COMPARISON -->
+<section class="relative z-10 max-w-4xl mx-auto px-6 py-16 reveal">
+  <div class="glass rounded-3xl p-8 md:p-10">
+    <div class="flex items-center justify-between mb-8 flex-wrap gap-3">
+      <h2 class="display text-2xl md:text-3xl font-extrabold neon">สเปคฮีโร่ปัจจุบัน</h2>
+      <span id="stat-name" class="badge px-4 py-1 rounded-full text-sm font-bold">โซนิค</span>
+    </div>
+    <div class="space-y-5" id="stat-list">
+      <div class="stat-row">
+        <span class="text-sm text-gray-300 font-medium">ความเร็ว</span>
+        <div class="stat-track"><div class="stat-fill" data-stat="speed"></div></div>
+        <span class="text-sm text-gray-400 text-right" data-val="speed"></span>
+      </div>
+      <div class="stat-row">
+        <span class="text-sm text-gray-300 font-medium">พลังโจมตี</span>
+        <div class="stat-track"><div class="stat-fill" data-stat="power"></div></div>
+        <span class="text-sm text-gray-400 text-right" data-val="power"></span>
+      </div>
+      <div class="stat-row">
+        <span class="text-sm text-gray-300 font-medium">ความคล่องตัว</span>
+        <div class="stat-track"><div class="stat-fill" data-stat="agility"></div></div>
+        <span class="text-sm text-gray-400 text-right" data-val="agility"></span>
+      </div>
+      <div class="stat-row">
+        <span class="text-sm text-gray-300 font-medium">เคออสพลัง</span>
+        <div class="stat-track"><div class="stat-fill" data-stat="chaos"></div></div>
+        <span class="text-sm text-gray-400 text-right" data-val="chaos"></span>
+      </div>
+    </div>
+    <p id="stat-desc" class="text-gray-400 text-sm mt-7 leading-relaxed"></p>
+  </div>
+</section>
+
+<!-- FILTER -->
+<section id="filter" class="relative z-10 max-w-7xl mx-auto px-6 mt-10 reveal">
+  <div class="glass rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <button class="filter-btn active px-6 py-2 rounded-full text-sm" data-filter="all">
+        <i class="fa-solid fa-layer-group mr-1" aria-hidden="true"></i> ทั้งหมด
+      </button>
+      <button class="filter-btn px-6 py-2 rounded-full text-sm" data-filter="2d">
+        <i class="fa-solid fa-gamepad mr-1" aria-hidden="true"></i> คลาสสิก 2D
+      </button>
+      <button class="filter-btn px-6 py-2 rounded-full text-sm" data-filter="3d">
+        <i class="fa-solid fa-cube mr-1" aria-hidden="true"></i> โมเดิร์น 3D
+      </button>
+    </div>
+    <div class="search-wrap w-full md:w-64">
+      <label for="game-search" class="sr-only">ค้นหาเกม</label>
+      <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm" aria-hidden="true"></i>
+      <input id="game-search" type="text" placeholder="ค้นหาชื่อเกม..."
+             class="w-full pl-10 pr-4 py-2.5 rounded-full text-sm text-gray-100 placeholder-gray-500">
+    </div>
+  </div>
+</section>
+
+<!-- GAME GRID -->
+<section id="games" class="relative z-10 max-w-7xl mx-auto px-6 py-20 reveal">
+  <div class="text-center mb-14">
+    <h2 class="section-title display text-4xl md:text-5xl font-extrabold neon pb-4">คลังเกมในตำนาน</h2>
+    <p class="text-gray-400 mt-4">เลือกเกมที่ใช่ แล้วออกตามล่าความเร็วไปด้วยกัน</p>
+  </div>
+  <div id="game-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+</section>
+
+<!-- MODAL -->
+<div id="modal-overlay" class="fixed inset-0 bg-black/70 z-[100] hidden items-center justify-center px-4" role="dialog" aria-modal="true">
+  <div id="modal-box" class="modal-box glass max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl relative">
+    <button id="modal-close" aria-label="ปิดหน้าต่าง" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full glass flex items-center justify-center text-gray-200">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <div class="h-64 md:h-80 w-full flex items-center justify-center relative overflow-hidden">
+      <div id="modal-img-bg" class="absolute inset-0 opacity-70"></div>
+      <i id="modal-icon" class="fa-solid fa-bolt text-7xl gold relative z-10 drop-shadow-lg" aria-hidden="true"></i>
+    </div>
+    <div class="p-8">
+      <div class="flex items-center gap-3 mb-3 flex-wrap">
+        <span id="modal-year" class="badge px-3 py-1 rounded-full text-xs font-bold"></span>
+        <span id="modal-tag" class="px-3 py-1 rounded-full text-xs font-bold badge"></span>
+      </div>
+      <h3 id="modal-title" class="display text-3xl font-extrabold neon mb-3"></h3>
+      <p id="modal-desc" class="text-gray-300 leading-relaxed mb-6"></p>
+      <div class="flex flex-wrap gap-3">
+        <button class="btn-main text-white font-bold px-6 py-3 rounded-full">
+          <i class="fa-solid fa-circle-play mr-2" aria-hidden="true"></i> รับชมตัวอย่าง
+        </button>
+        <button id="modal-close-2" class="glass px-6 py-3 rounded-full font-semibold text-gray-200">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHARACTER TOGGLE -->
+<div class="char-toggle" role="group" aria-label="สลับธีมตัวละคร">
+  <button id="btn-sonic" class="char-btn is-active" aria-pressed="true" aria-label="สลับเป็นธีมโซนิค สีฟ้า"></button>
+  <button id="btn-shadow" class="char-btn" aria-pressed="false" aria-label="สลับเป็นธีมชาโด้ สีแดง"></button>
+</div>
+
+<!-- SOUND TOGGLE -->
+<!-- SOUND TOGGLE -->
+<div class="fixed left-18 bottom-5 z-60" style="left:80px; bottom:18px;">
+  <div id="now-playing" class="glass rounded-full px-3 py-2 flex items-center gap-2 text-xs text-gray-300 hidden">
+    <div class="eq" id="eq-bars"><span></span><span></span><span></span><span></span></div>
+    <span id="now-playing-label">กำลังเล่น: โซนิค ธีม</span>
+  </div>
+</div>
+<button id="sound-btn" class="sound-btn glass text-gray-100" aria-pressed="false" aria-label="เปิดเสียงเพลงประจำตัว">
+  <i id="sound-icon" class="fa-solid fa-volume-xmark" aria-hidden="true"></i>
+</button>
+
+<!-- FOOTER -->
+<footer id="footer" class="relative z-10 mt-10 border-t border-white/10 py-10">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-bolt-lightning gold" aria-hidden="true"></i>
+      <span class="display font-bold neon">SPEED HUB</span>
+      <span class="text-gray-500 text-sm">— ศูนย์รวมตำนานความเร็ว</span>
+    </div>
+    <div class="flex gap-5 text-gray-400 text-lg">
+      <a href="#" class="hover:opacity-70 transition" aria-label="Twitter"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a>
+      <a href="#" class="hover:opacity-70 transition" aria-label="Discord"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
+      <a href="#" class="hover:opacity-70 transition" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+    </div>
+    <p class="text-gray-500 text-sm">© 2026 Speed Hub Fan Project — งานแฟนอาร์ตต้นฉบับ ไม่ใช่สื่อทางการของ SEGA</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Character SVG art (original stylized silhouettes, not official artwork) ===== */
+const sonicSVG = `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="pf1" cx="40%" cy="35%" r="70%">
+    <stop offset="0%" stop-color="#4fe0ff"/><stop offset="100%" stop-color="#0a3d6e"/>
+  </radialGradient></defs>
+  <circle cx="50" cy="50" r="50" fill="#0c1a33"/>
+  <g fill="#19c9ff">
+    <path d="M50 20 L62 6 L58 24 Z"/>
+    <path d="M50 24 L68 14 L60 30 Z"/>
+    <path d="M50 30 L70 26 L58 38 Z"/>
+  </g>
+  <circle cx="50" cy="58" r="22" fill="url(#pf1)"/>
+  <circle cx="42" cy="54" r="5" fill="#fff"/>
+  <circle cx="44" cy="54" r="2.4" fill="#04101e"/>
+</svg>`;
+
+const shadowSVG = `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="pf2" cx="40%" cy="35%" r="70%">
+    <stop offset="0%" stop-color="#3a0509"/><stop offset="100%" stop-color="#0c0405"/>
+  </radialGradient></defs>
+  <circle cx="50" cy="50" r="50" fill="#1a0709"/>
+  <g fill="#ff2d4d">
+    <path d="M50 20 L62 6 L58 24 Z"/>
+    <path d="M50 24 L68 14 L60 30 Z"/>
+    <path d="M50 30 L70 26 L58 38 Z"/>
+  </g>
+  <circle cx="50" cy="58" r="22" fill="url(#pf2)"/>
+  <circle cx="42" cy="54" r="5" fill="#ffce4a"/>
+  <circle cx="44" cy="54" r="2.4" fill="#1a0306"/>
+</svg>`;
+
+document.getElementById('btn-sonic').innerHTML = sonicSVG;
+document.getElementById('btn-shadow').innerHTML = shadowSVG;
+
+/* ===== Image loader with automatic SVG fallback =====
+   Drop real PNG/JPG files into an /images folder next to this HTML file using
+   the filenames below. If a file is missing, the hand-drawn SVG art is used instead —
+   nothing breaks either way. */
+function loadImageOrFallback(container, imgSrc, fallbackHTML, imgClass, onSuccess){
+  const test = new Image();
+  test.onload = () => {
+    container.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = imgSrc;
+    img.className = imgClass || '';
+    img.alt = '';
+    container.appendChild(img);
+    if(onSuccess) onSuccess(container);
+  };
+  test.onerror = () => { container.innerHTML = fallbackHTML; };
+  test.src = imgSrc;
+}
+
+/* Full-body original "speed runner" illustrations (not official character designs) —
+   dynamic lean-forward sprint pose, gradient-shaded, motion-trail backed. */
+const sonicFigure = `
+<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bodySonic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4fe0ff"/><stop offset="100%" stop-color="#0d6fd1"/>
+    </linearGradient>
+    <linearGradient id="quillSonic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19c9ff"/><stop offset="100%" stop-color="#0a3d6e"/>
+    </linearGradient>
+    <radialGradient id="glowSonic" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#19c9ff" stop-opacity="0.55"/><stop offset="100%" stop-color="#19c9ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="130" cy="282" rx="78" ry="9" fill="#000" opacity="0.4"/>
+  <circle cx="120" cy="150" r="100" fill="url(#glowSonic)"/>
+
+  <!-- motion trail -->
+  <g opacity="0.55">
+    <line class="speed-line" x1="-10" y1="100" x2="34" y2="100" stroke="#19c9ff" stroke-width="5" stroke-linecap="round"/>
+    <line class="speed-line" x1="-10" y1="135" x2="28" y2="135" stroke="#19c9ff" stroke-width="5" stroke-linecap="round" style="animation-delay:.12s"/>
+    <line class="speed-line" x1="-10" y1="170" x2="22" y2="170" stroke="#19c9ff" stroke-width="5" stroke-linecap="round" style="animation-delay:.24s"/>
+  </g>
+
+  <!-- back leg (lunging back) -->
+  <g class="leg-b" style="transform-origin:150px 175px">
+    <rect x="142" y="175" width="18" height="58" rx="9" fill="#0a3d6e"/>
+    <ellipse cx="151" cy="238" rx="22" ry="12" fill="#eaf6ff"/>
+    <rect x="135" y="244" width="34" height="7" rx="3.5" fill="#0a3d6e"/>
+  </g>
+  <!-- front leg (driving forward) -->
+  <g class="leg-a" style="transform-origin:115px 170px">
+    <rect x="107" y="170" width="18" height="60" rx="9" fill="#0d6fd1"/>
+    <ellipse cx="116" cy="236" rx="22" ry="12" fill="#fff"/>
+    <rect x="100" y="242" width="34" height="7" rx="3.5" fill="#0d6fd1"/>
+  </g>
+
+  <!-- torso, leaned forward for sprint -->
+  <g transform="rotate(-8 130 145)">
+    <ellipse cx="130" cy="148" rx="50" ry="56" fill="url(#bodySonic)"/>
+    <!-- quills sweeping back -->
+    <path d="M78 118 Q44 108 28 76 Q58 84 80 108 Z" fill="url(#quillSonic)"/>
+    <path d="M86 96 Q56 78 48 44 Q76 56 92 88 Z" fill="url(#quillSonic)"/>
+    <path d="M104 84 Q86 56 90 22 Q112 42 116 76 Z" fill="url(#quillSonic)"/>
+    <!-- face plate -->
+    <ellipse cx="148" cy="152" rx="34" ry="29" fill="#f4fbff"/>
+    <circle cx="138" cy="146" r="7.5" fill="#04101e"/>
+    <circle cx="161" cy="146" r="7.5" fill="#04101e"/>
+    <circle cx="140" cy="143" r="2.4" fill="#fff"/>
+    <circle cx="163" cy="143" r="2.4" fill="#fff"/>
+    <path d="M134 166 Q150 174 165 165" stroke="#04101e" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- arm reaching forward -->
+    <path d="M168 140 Q198 130 212 104" stroke="#0d6fd1" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <circle cx="212" cy="104" r="11" fill="#eaf6ff"/>
+  </g>
+</svg>`;
+
+const shadowFigure = `
+<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bodyShadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b0a0d"/><stop offset="100%" stop-color="#0c0405"/>
+    </linearGradient>
+    <linearGradient id="quillShadow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff2d4d"/><stop offset="100%" stop-color="#6e0815"/>
+    </linearGradient>
+    <radialGradient id="glowShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2d4d" stop-opacity="0.5"/><stop offset="100%" stop-color="#ff2d4d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="130" cy="282" rx="78" ry="9" fill="#000" opacity="0.45"/>
+  <circle cx="120" cy="150" r="100" fill="url(#glowShadow)"/>
+
+  <g opacity="0.55">
+    <line class="speed-line" x1="-10" y1="100" x2="34" y2="100" stroke="#ff2d4d" stroke-width="5" stroke-linecap="round"/>
+    <line class="speed-line" x1="-10" y1="135" x2="28" y2="135" stroke="#ff2d4d" stroke-width="5" stroke-linecap="round" style="animation-delay:.12s"/>
+    <line class="speed-line" x1="-10" y1="170" x2="22" y2="170" stroke="#ff2d4d" stroke-width="5" stroke-linecap="round" style="animation-delay:.24s"/>
+  </g>
+
+  <g class="leg-b" style="transform-origin:150px 175px">
+    <rect x="142" y="175" width="18" height="58" rx="9" fill="#6e0815"/>
+    <ellipse cx="151" cy="238" rx="22" ry="12" fill="#ffce4a"/>
+    <rect x="135" y="244" width="34" height="7" rx="3.5" fill="#3a0509"/>
+  </g>
+  <g class="leg-a" style="transform-origin:115px 170px">
+    <rect x="107" y="170" width="18" height="60" rx="9" fill="#3a0509"/>
+    <ellipse cx="116" cy="236" rx="22" ry="12" fill="#ffce4a"/>
+    <rect x="100" y="242" width="34" height="7" rx="3.5" fill="#3a0509"/>
+  </g>
+
+  <g transform="rotate(-8 130 145)">
+    <ellipse cx="130" cy="148" rx="50" ry="56" fill="url(#bodyShadow)"/>
+    <path d="M78 118 Q44 108 28 76 Q58 84 80 108 Z" fill="url(#quillShadow)"/>
+    <path d="M86 96 Q56 78 48 44 Q76 56 92 88 Z" fill="url(#quillShadow)"/>
+    <path d="M104 84 Q86 56 90 22 Q112 42 116 76 Z" fill="url(#quillShadow)"/>
+    <ellipse cx="148" cy="152" rx="34" ry="29" fill="#1c0709"/>
+    <circle cx="138" cy="146" r="7.5" fill="#ffce4a"/>
+    <circle cx="161" cy="146" r="7.5" fill="#ffce4a"/>
+    <circle cx="140" cy="143" r="2.4" fill="#fff7e0"/>
+    <circle cx="163" cy="143" r="2.4" fill="#fff7e0"/>
+    <path d="M134 168 Q150 174 165 167" stroke="#ffce4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M168 140 Q198 130 212 104" stroke="#3a0509" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <circle cx="212" cy="104" r="11" fill="#ffce4a"/>
+  </g>
+</svg>`;
+
+const btnSonicEl = document.getElementById('btn-sonic');
+const btnShadowEl = document.getElementById('btn-shadow');
+loadImageOrFallback(btnSonicEl, 'images/sonic-icon.png', sonicSVG, 'w-full h-full object-cover rounded-full');
+loadImageOrFallback(btnShadowEl, 'images/shadow-icon.png', shadowSVG, 'w-full h-full object-cover rounded-full');
+
+loadImageOrFallback(document.getElementById('hero-figure'), 'images/sonic-hero.png', sonicFigure, 'w-full h-auto');
+
+/* ===== Game data ===== */
+const games = [
+  { id:1, title:"Speed Legend 1991", year:"1991", cat:"2d", tag:"คลาสสิก 2D", icon:"fa-solid fa-shoe-prints", image:"images/games/game-1.jpg",
+    desc:"จุดเริ่มต้นของตำนานความเร็ว! เกมแพลตฟอร์มที่นิยามวงการ วิ่งฝ่าด่านสีเขียวสุดคลาสสิก พร้อมเก็บริงทองหลบหลีกศัตรูหุ่นยนต์" },
+  { id:2, title:"Adventure: Chaos Two", year:"2001", cat:"3d", tag:"โมเดิร์น 3D", icon:"fa-solid fa-cube", image:"images/games/game-2.jpg",
+    desc:"การผจญภัยสามมิติสุดมหากาพย์ แบ่งเส้นเรื่องฝั่งฮีโร่และฝั่งมืด ระบบเกมเพลย์หลากหลายทั้งวิ่งเร็ว ขุดสมบัติ และยิงปะทะ" },
+  { id:3, title:"Mania Reborn", year:"2017", cat:"2d", tag:"คลาสสิก 2D", icon:"fa-solid fa-star", image:"images/games/game-3.jpg",
+    desc:"การกลับมาสไตล์คลาสสิกที่แฟนๆ รอคอย กราฟิกพิกเซลอาร์ตประณีต ดีไซน์ด่านใหม่ผสมด่านเก่าได้อย่างลงตัว" },
+  { id:4, title:"Generations X", year:"2011", cat:"3d", tag:"โมเดิร์น 3D", icon:"fa-solid fa-infinity", image:"images/games/game-4.jpg",
+    desc:"ฉลองครบรอบด้วยการรวมสองยุคไว้ด้วยกัน ตัวเตี้ยคลาสสิกและตัวสูงโมเดิร์น ทะลุมิติย้อนเล่นด่านในตำนานทั้ง 2D และ 3D" },
+  { id:5, title:"Frontiers Unleashed", year:"2022", cat:"3d", tag:"โมเดิร์น 3D", icon:"fa-solid fa-mountain-sun", image:"images/games/game-5.jpg",
+    desc:"ก้าวกระโดดสู่โลกเปิดกว้าง สำรวจเกาะลึกลับ ต่อสู้บอสยักษ์ ไขปริศนาโบราณ พร้อมฟิสิกส์ความเร็วที่ดีที่สุด" },
+  { id:6, title:"Superstars Crew", year:"2023", cat:"2d", tag:"คลาสสิก 2D", icon:"fa-solid fa-people-group", image:"images/games/game-6.jpg",
+    desc:"การผจญภัย 2D รองรับผู้เล่นสูงสุด 4 คน มาพร้อมพลังอัญมณีที่เปลี่ยนร่างชั่วคราว ความสนุกคลาสสิกในเวอร์ชันสดใหม่" },
+  { id:7, title:"Chaos Arena Rivals", year:"2024", cat:"3d", tag:"โมเดิร์น 3D", icon:"fa-solid fa-bolt", image:"images/games/game-7.jpg",
+    desc:"โหมดต่อสู้ผู้เล่นหลายคนแบบเรียลไทม์ ปะทะกันด้วยพลังเคออสในสนามที่เปลี่ยนรูปร่างได้ตลอดการแข่งขัน ใครเร็วกว่าคือผู้ชนะ" },
+  { id:8, title:"Retro Rings Rush", year:"2015", cat:"2d", tag:"คลาสสิก 2D", icon:"fa-solid fa-circle-notch", image:"images/games/game-8.jpg",
+    desc:"เกมเก็บริงทำคะแนนสไตล์อาร์เคดย้อนยุค ดีไซน์ด่านสั้นกระชับ ท้าทายสถิติความเร็วของตัวเองในทุกรอบการเล่น" },
+];
+
+const grid = document.getElementById('game-grid');
+let currentFilter='all', currentQuery='';
+function renderGames(){
+  grid.innerHTML='';
+  const list = games.filter(g=>
+    (currentFilter==='all'||g.cat===currentFilter) &&
+    g.title.toLowerCase().includes(currentQuery.toLowerCase())
+  );
+  if(list.length===0){
+    grid.innerHTML = `<div class="col-span-full text-center py-16 text-gray-400">
+      <i class="fa-solid fa-magnifying-glass-minus text-4xl mb-4 block" aria-hidden="true"></i>
+      ไม่พบเกมที่ตรงกับคำค้นหา ลองคำอื่นดูนะ
+    </div>`;
+    return;
+  }
+  list.forEach((g,i)=>{
+    const card=document.createElement('div');
+    card.className='card glass rounded-2xl overflow-hidden fade-in cursor-pointer';
+    card.style.animationDelay=(i*0.08)+'s';
+    card.tabIndex=0;
+    card.innerHTML=`
+      <div class="h-48 relative flex items-center justify-center overflow-hidden card-art" style="background:linear-gradient(135deg, rgba(var(--ring),.35), rgba(var(--ring),.1))" data-art></div>
+      <div class="p-5">
+        <span class="text-xs accent-text font-semibold tracking-wide">${g.tag}</span>
+        <h3 class="text-xl font-bold text-white mt-1 mb-3">${g.title}</h3>
+        <button class="w-full btn-main text-white font-semibold py-2.5 rounded-xl text-sm">
+          <i class="fa-solid fa-eye mr-1" aria-hidden="true"></i> ดูรายละเอียด
+        </button>
+      </div>`;
+    const artBox = card.querySelector('[data-art]');
+    const iconFallback = `<i class="${g.icon} text-6xl text-white drop-shadow-lg relative z-10" aria-hidden="true"></i>
+      <span class="absolute top-3 right-3 badge text-xs px-3 py-1 rounded-full font-bold z-10">${g.year}</span>`;
+    artBox.innerHTML = iconFallback;
+    loadImageOrFallback(artBox, g.image, iconFallback, 'w-full h-full object-cover', (box)=>{
+      const yearTag=document.createElement('span');
+      yearTag.className='absolute top-3 right-3 badge text-xs px-3 py-1 rounded-full font-bold z-10';
+      yearTag.textContent=g.year;
+      box.appendChild(yearTag);
+    });
+    const openIt=()=>openModal(g.id);
+    card.addEventListener('click', openIt);
+    card.addEventListener('keydown', e=>{ if(e.key==='Enter') openIt(); });
+    grid.appendChild(card);
+  });
+}
+renderGames();
+
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderGames();
+  });
+});
+
+document.getElementById('game-search').addEventListener('input', (e)=>{
+  currentQuery = e.target.value.trim();
+  renderGames();
+});
+
+/* ===== Modal ===== */
+const overlay=document.getElementById('modal-overlay');
+const modalBox=document.getElementById('modal-box');
+function openModal(id){
+  const g=games.find(x=>x.id===id); if(!g) return;
+  document.getElementById('modal-title').textContent=g.title;
+  document.getElementById('modal-desc').textContent=g.desc;
+  document.getElementById('modal-year').textContent=g.year;
+  document.getElementById('modal-tag').textContent=g.tag;
+  document.getElementById('modal-icon').className=g.icon+' text-7xl gold relative z-10 drop-shadow-lg';
+  const modalImgBg = document.getElementById('modal-img-bg');
+  const modalIcon = document.getElementById('modal-icon');
+  modalImgBg.innerHTML='';
+  modalImgBg.style.background='linear-gradient(135deg, rgba(var(--ring),.4), rgba(var(--ring),.15))';
+  modalIcon.style.display='block';
+  const probe = new Image();
+  probe.onload = () => {
+    modalImgBg.style.background='none';
+    const img = document.createElement('img');
+    img.src = g.image; img.alt = g.title;
+    img.className='w-full h-full object-cover';
+    modalImgBg.appendChild(img);
+    modalIcon.style.display='none';
+  };
+  probe.src = g.image;
+  overlay.classList.remove('hidden'); overlay.classList.add('flex');
+  modalBox.style.transform='scale(0.9)'; modalBox.style.opacity='0';
+  requestAnimationFrame(()=>{ modalBox.style.transform='scale(1)'; modalBox.style.opacity='1'; });
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  modalBox.style.transform='scale(0.9)'; modalBox.style.opacity='0';
+  setTimeout(()=>{ overlay.classList.add('hidden'); overlay.classList.remove('flex'); document.body.style.overflow=''; },250);
+}
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('modal-close-2').addEventListener('click', closeModal);
+overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ===== Theme switching ===== */
+const html=document.documentElement;
+const heroBadge=document.getElementById('hero-badge');
+const heroLine2=document.getElementById('hero-line2');
+const heroSub=document.getElementById('hero-sub');
+const live=document.getElementById('live-region');
+
+const stats = {
+  sonic:  { speed:98, power:62, agility:88, chaos:40, name:"โซนิค",
+            desc:"เน้นความเร็วระดับเสียงและความคล่องตัวสูงสุด เหมาะกับการฝ่าด่านแบบไม่หยุดพัก" },
+  shadow: { speed:90, power:85, agility:78, chaos:97,  name:"ชาโด้",
+            desc:"พลังเคออสควบคุมพื้นที่และพลังโจมตีสูง เหมาะกับการต่อสู้แบบดุดันและเด็ดขาด" }
+};
+function updateStats(theme){
+  const s = stats[theme];
+  document.getElementById('stat-name').textContent = s.name;
+  document.getElementById('stat-desc').textContent = s.desc;
+  ['speed','power','agility','chaos'].forEach(key=>{
+    const fill = document.querySelector(`.stat-fill[data-stat="${key}"]`);
+    const val = document.querySelector(`[data-val="${key}"]`);
+    fill.style.width = '0%';
+    requestAnimationFrame(()=>{ fill.style.width = s[key]+'%'; });
+    val.textContent = s[key];
+  });
+}
+
+function updateNowPlaying(theme, playing){
+  const box = document.getElementById('now-playing');
+  const eq = document.getElementById('eq-bars');
+  const label = document.getElementById('now-playing-label');
+  if(playing){
+    box.classList.remove('hidden');
+    eq.classList.add('playing');
+    label.textContent = 'กำลังเล่น: ' + (theme==='sonic' ? 'โซนิค ธีม' : 'ชาโด้ ธีม');
+  }else{
+    box.classList.add('hidden');
+    eq.classList.remove('playing');
+  }
+}
+
+function setTheme(theme){
+  html.setAttribute('data-theme', theme);
+  document.getElementById('btn-sonic').classList.toggle('is-active', theme==='sonic');
+  document.getElementById('btn-shadow').classList.toggle('is-active', theme==='shadow');
+  document.getElementById('btn-sonic').setAttribute('aria-pressed', theme==='sonic');
+  document.getElementById('btn-shadow').setAttribute('aria-pressed', theme==='shadow');
+
+  if(theme==='sonic'){
+    heroBadge.innerHTML='<i class="fa-solid fa-wind mr-1" aria-hidden="true"></i> เร็วยิ่งกว่าเสียง • พลังบลูบลัวร์';
+    heroLine2.textContent='โหมด: โซนิค';
+    heroSub.textContent='พลังสีฟ้าปลดล็อกแล้ว — ทะยานไปข้างหน้าด้วยความเร็วแสง ไม่มีคำว่าหยุด';
+    loadImageOrFallback(document.getElementById('hero-figure'), 'images/sonic-hero.png', sonicFigure, 'w-full h-auto');
+  }else{
+    heroBadge.innerHTML='<i class="fa-solid fa-fire mr-1" aria-hidden="true"></i> นักรบเคออส • พลังสีเลือด';
+    heroLine2.textContent='โหมด: ชาโด้';
+    heroSub.textContent='พลังเคออสปลดปล่อยแล้ว — ความมืดและความเร็วหลอมรวมเป็นหนึ่งเดียว';
+    loadImageOrFallback(document.getElementById('hero-figure'), 'images/shadow-hero.png', shadowFigure, 'w-full h-auto');
+  }
+  updateStats(theme);
+  updateNowPlaying(theme, musicOn);
+  live.textContent = 'เปลี่ยนธีมเป็น ' + (theme==='sonic'?'โซนิค สีฟ้า':'ชาโด้ สีแดง');
+  if(musicOn) playTheme(theme);
+}
+document.getElementById('btn-sonic').addEventListener('click', ()=>setTheme('sonic'));
+document.getElementById('btn-shadow').addEventListener('click', ()=>setTheme('shadow'));
+updateStats('sonic');
+
+/* ===== Original synth "theme music" via Web Audio API (no copyrighted tracks) ===== */
+let audioCtx=null, musicOn=false, currentNodes=[], loopTimer=null;
+const soundBtn=document.getElementById('sound-btn');
+const soundIcon=document.getElementById('sound-icon');
+
+function ensureCtx(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }
+
+const melodies = {
+  sonic:  [659.25,783.99,880,987.77,880,783.99,659.25,587.33], // bright, bouncy
+  shadow: [392,349.23,392,440,392,349.23,293.66,261.63]        // darker, driving
+};
+
+function stopMusic(){
+  if(loopTimer) clearInterval(loopTimer);
+  currentNodes.forEach(n=>{ try{n.stop();}catch(e){} });
+  currentNodes=[];
+}
+
+function playTheme(theme){
+  if(!musicOn) return;
+  ensureCtx();
+  stopMusic();
+  const notes = melodies[theme];
+  const wave = theme==='sonic' ? 'triangle' : 'sawtooth';
+  let i=0;
+  const step=()=>{
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type=wave;
+    osc.frequency.value=notes[i%notes.length];
+    gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime+0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+0.28);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime+0.3);
+    currentNodes.push(osc);
+    i++;
+  };
+  step();
+  loopTimer=setInterval(step, 240);
+}
+
+soundBtn.addEventListener('click', ()=>{
+  musicOn=!musicOn;
+  soundBtn.setAttribute('aria-pressed', musicOn);
+  soundIcon.className = musicOn ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+  const theme = html.getAttribute('data-theme');
+  if(musicOn){ playTheme(theme); }
+  else { stopMusic(); }
+  updateNowPlaying(theme, musicOn);
+});
+
+/* ===== Scroll-reveal: sections fade/slide in as they enter the viewport ===== */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold:0.15 });
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+</script>
+</body>
+</html>
